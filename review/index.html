@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awesome Ambient AI · Review Workbench</title>
+  <style>
+    :root {
+      --bg: #f8f8f7;
+      --paper: #ffffff;
+      --ink: #111111;
+      --ink-2: #444444;
+      --muted: #737373;
+      --line: #e5e5e3;
+      --line-strong: #cfcfcb;
+      --accent: #111111;
+      --green: #0f766e;
+      --green-bg: #ecfdf5;
+      --amber: #92400e;
+      --amber-bg: #fffbeb;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .brand-title {
+      font-weight: 650;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .repo-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      background: #f1f1ef;
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button, .btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 550;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 6px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s, border-color 0.12s, opacity 0.12s;
+    }
+    button:hover:not(:disabled) {
+      background: #f2f2f0;
+      border-color: #999;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #2a2a2a;
+      border-color: #2a2a2a;
+    }
+    .btn-approve {
+      border-color: #99f6e4;
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .btn-approve:hover:not(:disabled) {
+      background: #d1fae5;
+      border-color: var(--green);
+    }
+    .btn-reject {
+      border-color: #fecaca;
+      background: var(--red-bg);
+      color: var(--red);
+    }
+    .btn-reject:hover:not(:disabled) {
+      background: #fee2e2;
+      border-color: var(--red);
+    }
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 12px;
+    }
+
+    /* Layout */
+    .layout {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 18px 72px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 66px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .panel-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .nav-btn {
+      width: 100%;
+      justify-content: space-between;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+    .nav-btn:hover {
+      background: #f4f4f2;
+      border-color: transparent;
+    }
+    .nav-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+    .nav-btn.active .count-chip {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+    }
+    .count-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #efefec;
+      color: var(--ink-2);
+    }
+    .git-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      word-break: break-all;
+    }
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .dot-green { background: #10b981; }
+    .dot-amber { background: #f59e0b; }
+
+    /* Main toolbar */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .toolbar {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .search-box {
+      flex: 1 1 240px;
+      min-width: 180px;
+      padding: 7px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--ink); }
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fafaf9;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .bulk-bar {
+      background: #161616;
+      color: #fff;
+      border-radius: 9px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .bulk-bar button {
+      border-color: rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+    .bulk-bar button:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* Cards */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.12s, box-shadow 0.12s;
+    }
+    .card.focused {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.08);
+    }
+    .card.is-approved {
+      border-left: 3px solid var(--green);
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .card-title {
+      font-weight: 650;
+      font-size: 15px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .card-title:hover { text-decoration: underline; }
+    .card-repo {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .card-sec-link {
+      font-size: 12px;
+      color: var(--ink-2);
+      text-decoration: underline;
+    }
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      background: #f7f7f5;
+      color: var(--ink-2);
+    }
+    .badge-stars {
+      background: #111;
+      color: #fff;
+      border-color: #111;
+    }
+    .badge-local {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: #a7f3d0;
+    }
+    .badge-flag {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: #fde68a;
+    }
+    .badge-approved {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: #6ee7b7;
+    }
+    .card-summary {
+      color: var(--ink);
+      font-size: 13.5px;
+      margin: 0;
+    }
+    .card-note {
+      background: #fafaf8;
+      border-left: 2px solid #d4d4d0;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      border-radius: 0 6px 6px 0;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+    }
+    .card-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .empty {
+      background: var(--paper);
+      border: 1px dashed var(--line-strong);
+      border-radius: 10px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.42);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--paper);
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      width: min(760px, 100%);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h3 { margin: 0; font-size: 15px; }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #fafaf9;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 11.5px;
+      font-family: var(--mono);
+      color: var(--muted);
+    }
+    .field input, .field select, .field textarea {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 9px;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .field textarea { min-height: 68px; resize: vertical; }
+    pre.readme-pre {
+      margin: 0;
+      background: #141414;
+      color: #f4f4f2;
+      padding: 14px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Shortcut Bar & Toast */
+    .shortcut-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.95);
+      border-top: 1px solid var(--line);
+      padding: 7px 20px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 25;
+    }
+    kbd {
+      background: #f1f1ef;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 10.5px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 44px;
+      right: 20px;
+      background: #111;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      z-index: 80;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.18s, transform 0.18s;
+      pointer-events: none;
+      max-width: 420px;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .run-row {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fff;
+      font-family: var(--mono);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* 4-Stage Kanban Board */
+    .board-summary {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .board-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+    .flow-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fafaf8;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .flow-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .flow-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--ink);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .flow-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: #e7e7e3;
+      overflow: hidden;
+    }
+    .flow-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--ink);
+      border-radius: 999px;
+    }
+    .board-col {
+      background: #f3f3f0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .board-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 2px 2px 6px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .board-col-title {
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    .board-col-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .board-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 70vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .bcard {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .bcard:hover { border-color: #999; }
+    .bcard-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .bcard-title {
+      font-weight: 650;
+      font-size: 12.5px;
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1.3;
+    }
+    .bcard-title:hover { text-decoration: underline; }
+    .bcard-summary {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .bcard-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+      border-top: 1px dashed #ecece8;
+    }
+    .stage-pills {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+    }
+    .stage-pill {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      padding: 1px 4px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      color: #a3a3a3;
+      background: #fafaf8;
+    }
+    .stage-pill.on {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+      font-weight: 650;
+    }
+    .stage-checks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 6px 0;
+    }
+    .stage-check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+      background: #fafaf8;
+    }
+    .svg-preview-wrap {
+      background: #f1f1ef;
+      border-radius: 10px;
+      padding: 14px;
+      overflow: auto;
+      text-align: center;
+    }
+    .svg-preview-wrap img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">PC</div>
+      <div>
+        <div class="brand-title">Awesome Ambient AI · 审核工作台</div>
+      </div>
+      <span class="repo-pill" id="repoLabel">rawmemory/awesome-ambient-ai</span>
+    </div>
+    <div class="actions">
+      <button id="btnQuickAdd">+ 手动添链接</button>
+      <button id="btnCollect">立即抓取新候选</button>
+      <button id="btnSvgBoard">首页 SVG 看板</button>
+      <button id="btnPreview">预览 README</button>
+      <button class="btn-primary" id="btnPublish">批量入库生成 README (0)</button>
+      <button id="btnPush">提交并推送 GitHub</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="panel">
+        <div class="panel-label">Views · 审核队列</div>
+        <div class="nav-list" id="viewNav"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-label">Categories · 分类筛选</div>
+        <div class="nav-list" id="catNav"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-label">Git &amp; Repo Status</div>
+        <div class="git-meta" id="gitStatusBox">Loading...</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="toolbar">
+        <input class="search-box" id="searchInput" placeholder="搜索项目名、描述、论文标题、URL... (快捷键 /)" />
+        <div class="filter-chips" id="sourceChips">
+          <button class="chip active" data-source="all">全部来源</button>
+          <button class="chip" data-source="flags">仅看预警</button>
+          <button class="chip" data-source="github">GitHub</button>
+          <button class="chip" data-source="paper">论文</button>
+          <button class="chip" data-source="hn">HN/案例</button>
+        </div>
+      </div>
+
+      <div class="bulk-bar" id="bulkBar" style="display:none;">
+        <div>
+          <strong id="bulkCount">0</strong> 条已勾选
+          <button class="btn-sm" id="btnSelectVisible" style="margin-left:8px;">全选当前列表</button>
+          <button class="btn-sm" id="btnClearSelection">取消勾选</button>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn-sm" id="btnBulkApprove">批量通过 → 待入库</button>
+          <button class="btn-sm" id="btnBulkReject">批量拒绝并拉黑</button>
+        </div>
+      </div>
+
+      <div class="cards" id="cardList"></div>
+    </main>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>编辑条目元数据</h3>
+        <button class="btn-sm" onclick="closeModal('editModal')">关闭</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editId" />
+        <input type="hidden" id="editScope" value="inbox" />
+        <div class="form-grid">
+          <div class="field">
+            <label>Title</label>
+            <input id="editTitle" />
+          </div>
+          <div class="field">
+            <label>Category</label>
+            <select id="editCategory"></select>
+          </div>
+          <div class="field full">
+            <label>4-Stage Memory Loop（四板块归属，可多选）</label>
+            <div class="stage-checks" id="editStagesBox">
+              <label class="stage-check"><input type="checkbox" value="collect" /> <code>01</code> 收集 Context</label>
+              <label class="stage-check"><input type="checkbox" value="distill" /> <code>02</code> 沉淀 Memory</label>
+              <label class="stage-check"><input type="checkbox" value="consume" /> <code>03</code> 消费 Memory</label>
+              <label class="stage-check"><input type="checkbox" value="update" /> <code>04</code> 更新 Memory</label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Primary URL</label>
+            <input id="editUrl" />
+          </div>
+          <div class="field">
+            <label>Secondary URL (optional)</label>
+            <input id="editSecUrl" />
+          </div>
+          <div class="field">
+            <label>Secondary Label</label>
+            <input id="editSecLabel" placeholder="Site / Show HN / Publication" />
+          </div>
+          <div class="field">
+            <label>Local-First</label>
+            <select id="editLocal">
+              <option value="yes">Yes (Local-First)</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="no">Cloud</option>
+              <option value="n/a">N/A (Paper / Article)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Status</label>
+            <select id="editStatus">
+              <option value="active">Active</option>
+              <option value="pivoted">Pivoted</option>
+              <option value="slowing">Slowing</option>
+              <option value="stale">Stale</option>
+              <option value="archived">Archived</option>
+              <option value="acquired">Acquired</option>
+              <option value="research">Research Paper</option>
+              <option value="case-study">Case Study</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Channels / Scope</label>
+            <input id="editChannels" placeholder="e.g. Meetings + Screen / Cross-Agent" />
+          </div>
+          <div class="field full">
+            <label>Storage / Format</label>
+            <input id="editStorage" placeholder="e.g. Local SQLite + Markdown" />
+          </div>
+          <div class="field full">
+            <label>Summary (公开展示在 README 中)</label>
+            <textarea id="editSummary"></textarea>
+          </div>
+          <div class="field full">
+            <label>Objective Note / Why It Matters (公开展示在 README 中)</label>
+            <textarea id="editWhy"></textarea>
+          </div>
+          <div class="field full">
+            <label>Private Reviewer Note (仅本地留存，不发布到公开仓库)</label>
+            <input id="editNote" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button onclick="closeModal('editModal')">取消</button>
+        <button class="btn-primary" id="btnSaveEdit">保存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Add Modal -->
+  <div class="modal-backdrop" id="quickAddModal">
+    <div class="modal" style="width:min(540px,100%);">
+      <div class="modal-head">
+        <h3>手动添加链接到待审池</h3>
+        <button class="btn-sm" onclick="closeModal('quickAddModal')">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>GitHub / arXiv / HN / Blog URL</label>
+          <input id="quickAddUrl" placeholder="https://github.com/..." />
+        </div>
+        <div class="field">
+          <label>指定分类（留空自动识别）</label>
+          <select id="quickAddCat">
+            <option value="">自动识别</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button onclick="closeModal('quickAddModal')">取消</button>
+        <button class="btn-primary" id="btnConfirmQuickAdd">抓取并加入待审池</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preview README Modal -->
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal" style="width:min(960px,100%);">
+      <div class="modal-head">
+        <h3 id="previewTitle">README.md 预览</h3>
+        <button class="btn-sm" onclick="closeModal('previewModal')">关闭</button>
+      </div>
+      <div class="modal-body">
+        <pre class="readme-pre" id="previewPre"></pre>
+      </div>
+      <div class="modal-foot">
+        <button onclick="closeModal('previewModal')">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SVG Board Preview Modal -->
+  <div class="modal-backdrop" id="svgModal">
+    <div class="modal" style="width:min(1120px,96vw);">
+      <div class="modal-head">
+        <h3>GitHub 首页自动生成四板块看板（assets/context-loop-board.svg）</h3>
+        <button class="btn-sm" onclick="closeModal('svgModal')">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="svg-preview-wrap">
+          <img id="svgPreviewImg" alt="4-Stage Closed-Loop Board SVG" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <a class="btn" href="/assets/ambient-loop-board.svg" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">新窗口打开 SVG ↗</a>
+        <button onclick="closeModal('svgModal')">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Push Modal -->
+  <div class="modal-backdrop" id="pushModal">
+    <div class="modal" style="width:min(580px,100%);">
+      <div class="modal-head">
+        <h3>提交并推送到 GitHub (rawmemory/awesome-ambient-ai)</h3>
+        <button class="btn-sm" onclick="closeModal('pushModal')">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div id="pushInfo" style="font-size:13px; color:var(--ink-2);"></div>
+        <div class="field">
+          <label>Commit Message</label>
+          <input id="pushCommitMsg" />
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; cursor:pointer;" id="createRemoteRow">
+          <input type="checkbox" id="chkCreateRemote" checked />
+          若 GitHub 上尚未创建 <code>rawmemory/awesome-ambient-ai</code>，则自动创建公开仓并推送（仅包含公开白名单文件，<code>.review-state/</code> 已 gitignore）
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button onclick="closeModal('pushModal')">取消</button>
+        <button class="btn-primary" id="btnConfirmPush">确认提交并推送</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shortcut-bar">
+    <span><kbd>J</kbd>/<kbd>K</kbd> 上下切换</span>
+    <span><kbd>A</kbd> 通过</span>
+    <span><kbd>R</kbd> 拒绝并拉黑</span>
+    <span><kbd>E</kbd> 编辑</span>
+    <span><kbd>O</kbd> 打开源链接</span>
+    <span><kbd>/</kbd> 搜索</span>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const state = {
+      data: null,
+      view: 'auto',         // board | pending | approved | published | rejected | runs
+      category: 'all',
+      source: 'all',
+      boardLocalOnly: false,
+      boardFullLoopOnly: false,
+      query: '',
+      selectedIds: new Set(),
+      focusedIdx: 0,
+      visibleItems: [],
+    };
+
+    const esc = (s) => String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+    function safeUrl(u) {
+      const s = String(u || '').trim();
+      if (/^https?:\/\//i.test(s)) return s;
+      return '';
+    }
+
+    function toast(msg, ms = 3200) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), ms);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    async function api(path, opts = {}) {
+      const res = await fetch(path, {
+        headers: { 'Content-Type': 'application/json' },
+        ...opts,
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      return json;
+    }
+
+    function catTitle(cid) {
+      const c = (state.data?.categories || []).find(x => x.id === cid);
+      return c ? c.title : cid;
+    }
+
+    function renderStagePills(stages) {
+      const set = new Set(stages || []);
+      const order = [
+        ['collect', '01', '收集 Context'],
+        ['distill', '02', '沉淀 Memory'],
+        ['consume', '03', '消费 Memory'],
+        ['update', '04', '更新 Memory'],
+      ];
+      return `<span class="stage-pills">${order.map(([id, code, tip]) =>
+        `<span class="stage-pill ${set.has(id) ? 'on' : ''}" title="${code} ${tip}">${code}</span>`
+      ).join('')}</span>`;
+    }
+
+    function getSourceItemsForView() {
+      if (!state.data) return [];
+      if (state.view === 'board' || state.view === 'published') return state.data.catalog;
+      if (state.view === 'pending') return state.data.inbox.filter(i => (i.review_status || 'pending') === 'pending');
+      if (state.view === 'approved') return state.data.inbox.filter(i => i.review_status === 'approved');
+      if (state.view === 'rejected') return state.data.rejected;
+      return [];
+    }
+
+    function filterItems(items) {
+      const q = state.query.trim().toLowerCase();
+      return items.filter(it => {
+        if (state.category !== 'all' && it.category !== state.category) return false;
+        if (state.source === 'flags' && !(it.red_flags && it.red_flags.length)) return false;
+        if (state.source === 'github' && it.kind !== 'github') return false;
+        if (state.source === 'paper' && it.kind !== 'paper') return false;
+        if (state.source === 'hn' && !['hn', 'product', 'article', 'spec'].includes(it.kind)) return false;
+        if (q) {
+          const hay = [it.title, it.repo, it.summary, it.why_it_matters, it.url, it.channels, it.storage, it.rejection_reason].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderAll() {
+      if (!state.data) return;
+      const st = state.data.stats;
+      document.getElementById('repoLabel').textContent = state.data.repo;
+
+      const btnPub = document.getElementById('btnPublish');
+      btnPub.textContent = `批量入库生成 README (${st.approved})`;
+      btnPub.disabled = st.approved === 0;
+
+      // Auto-select smart landing view once
+      if (state.view === 'auto') {
+        state.view = (st.pending === 0 && st.published > 0) ? 'board' : 'pending';
+      }
+
+      // View nav
+      const views = [
+        { id: 'board', label: '四板块闭环看板', count: st.published },
+        { id: 'pending', label: '待审核队列', count: st.pending },
+        { id: 'approved', label: '已通过 · 待入库', count: st.approved },
+        { id: 'published', label: '已发布列表', count: st.published },
+        { id: 'rejected', label: '已拒绝黑名单', count: st.rejected },
+        { id: 'runs', label: '自动化运行日志', count: (state.data.runs || []).length },
+      ];
+      document.getElementById('viewNav').innerHTML = views.map(v => `
+        <button class="nav-btn ${state.view === v.id ? 'active' : ''}" data-view="${v.id}">
+          <span>${esc(v.label)}</span>
+          <span class="count-chip">${v.count}</span>
+        </button>
+      `).join('');
+
+      // Category nav (counts relative to active view)
+      const baseItems = getSourceItemsForView();
+      const catCounts = {};
+      for (const it of baseItems) catCounts[it.category] = (catCounts[it.category] || 0) + 1;
+      const catsHtml = [
+        `<button class="nav-btn ${state.category === 'all' ? 'active' : ''}" data-cat="all"><span>全部分类</span><span class="count-chip">${baseItems.length}</span></button>`,
+        ...state.data.categories.map(c => `
+          <button class="nav-btn ${state.category === c.id ? 'active' : ''}" data-cat="${c.id}" title="${esc(c.zh)}">
+            <span style="text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(c.title)}</span>
+            <span class="count-chip">${catCounts[c.id] || 0}</span>
+          </button>
+        `)
+      ].join('');
+      document.getElementById('catNav').innerHTML = catsHtml;
+
+      // Populate category dropdowns
+      const catOpts = state.data.categories.map(c => `<option value="${c.id}">${esc(c.title)} — ${esc(c.zh)}</option>`).join('');
+      document.getElementById('editCategory').innerHTML = catOpts;
+      document.getElementById('quickAddCat').innerHTML = `<option value="">自动识别</option>` + catOpts;
+
+      // Git status
+      const g = state.data.git;
+      document.getElementById('gitStatusBox').innerHTML = `
+        <div><span class="dot ${g.remote_configured ? 'dot-green' : 'dot-amber'}"></span>Remote: ${g.remote_configured ? esc(g.remote_url) : '未建远端仓（首次推送可自动创建）'}</div>
+        <div>Branch: <strong>${esc(g.branch)}</strong> · ${g.dirty ? `有 ${g.changed_files.length} 个未提交变更` : '工作区干净'}</div>
+        <div>Last: ${esc(g.last_commit)}</div>
+      `;
+
+      // Main panel
+      const listEl = document.getElementById('cardList');
+      const bulkEl = document.getElementById('bulkBar');
+
+      if (state.view === 'board') {
+        bulkEl.style.display = 'none';
+        const stages = state.data.stages || [
+          { id: 'collect', code: '01', title: 'Collect Context', zh: '01 · 收集 Context', desc: 'Capture raw personal signals' },
+          { id: 'distill', code: '02', title: 'Distill Memory', zh: '02 · 沉淀 Memory', desc: 'Structure & store durable memory' },
+          { id: 'consume', code: '03', title: 'Consume Memory', zh: '03 · 消费 Memory', desc: 'Retrieval, MCP & proactive consumption' },
+          { id: 'update', code: '04', title: 'Update Memory', zh: '04 · 更新 Memory', desc: 'Decay, versioning & self-evolution' },
+        ];
+        let items = filterItems(state.data.catalog || []);
+        if (state.boardLocalOnly) items = items.filter(i => i.local_first === 'yes');
+        if (state.boardFullLoopOnly) items = items.filter(i => (i.stages || []).length === 4);
+
+        const totalAll = items.length;
+        const fullLoopCnt = items.filter(i => (i.stages || []).length === 4).length;
+        const localCnt = items.filter(i => i.local_first === 'yes').length;
+
+        const sortCol = (arr) => [...arr].sort((a, b) => {
+          const sa = typeof a.stars === 'number' ? a.stars : -1;
+          const sb = typeof b.stars === 'number' ? b.stars : -1;
+          if (sb !== sa) return sb - sa;
+          return (a.title || '').localeCompare(b.title || '');
+        });
+
+        const flowHtml = stages.map(s => {
+          const cnt = items.filter(i => (i.stages || []).includes(s.id)).length;
+          const pct = totalAll ? Math.round((cnt / totalAll) * 100) : 0;
+          return `
+            <div class="flow-card">
+              <div class="flow-top">
+                <span><span class="flow-code">${esc(s.code)}</span> <strong>${esc(s.zh.replace(/^\d+\s*·\s*/, ''))}</strong></span>
+                <span class="count-chip">${cnt} (${pct}%)</span>
+              </div>
+              <div class="flow-bar"><span style="width:${pct}%"></span></div>
+              <div style="font-size:11px;color:var(--muted);">${esc(s.title)}</div>
+            </div>
+          `;
+        }).join('');
+
+        const colsHtml = stages.map(s => {
+          const colItems = sortCol(items.filter(i => (i.stages || []).includes(s.id)));
+          const cardsHtml = colItems.length ? colItems.map(it => {
+            const u = safeUrl(it.url);
+            const sig = typeof it.stars === 'number' ? `${it.stars.toLocaleString()}★` : (it.metric_label || it.kind);
+            const isFull = (it.stages || []).length === 4;
+            const localDot = it.local_first === 'yes' ? '<span class="dot dot-green" title="Local-First"></span>' : '';
+            return `
+              <div class="bcard">
+                <div class="bcard-head">
+                  <div>
+                    ${localDot}${u ? `<a class="bcard-title" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>` : `<span class="bcard-title">${esc(it.title)}</span>`}
+                  </div>
+                  <span class="badge ${isFull ? 'badge-stars' : ''}" style="flex-shrink:0;font-size:10px;">${isFull ? '4/4 · ' : ''}${esc(sig)}</span>
+                </div>
+                ${it.summary ? `<p class="bcard-summary">${esc(it.summary)}</p>` : ''}
+                <div class="bcard-foot">
+                  ${renderStagePills(it.stages)}
+                  <button class="btn-sm" style="padding:2px 6px;font-size:11px;" data-act="edit-catalog" data-id="${esc(it.id)}">编辑</button>
+                </div>
+              </div>
+            `;
+          }).join('') : `<div class="empty" style="padding:20px 10px;font-size:12px;">暂无条目</div>`;
+
+          return `
+            <section class="board-col">
+              <div class="board-col-head">
+                <span class="board-col-title">${esc(s.zh)}</span>
+                <span class="count-chip">${colItems.length}</span>
+              </div>
+              <p class="board-col-desc">${esc(s.desc)}</p>
+              <div class="board-cards">${cardsHtml}</div>
+            </section>
+          `;
+        }).join('');
+
+        listEl.innerHTML = `
+          <div class="board-summary">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <div>
+                <strong>四板块闭环看板 · Personal Memory Loop</strong>
+                <span style="font-size:12px;color:var(--muted);margin-left:8px;">共 ${totalAll} 条 · Local-First ${localCnt} · 全闭环(4/4) ${fullLoopCnt}（多阶段项目会同时出现在其覆盖的列中）</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="chip ${state.boardLocalOnly ? 'active' : ''}" id="btnBoardLocal">仅看 Local-First</button>
+                <button class="chip ${state.boardFullLoopOnly ? 'active' : ''}" id="btnBoardFull">仅看全闭环 4/4</button>
+              </div>
+            </div>
+            <div class="board-flow">${flowHtml}</div>
+          </div>
+          <div class="board-grid">${colsHtml}</div>
+        `;
+        document.getElementById('btnBoardLocal')?.addEventListener('click', () => {
+          state.boardLocalOnly = !state.boardLocalOnly;
+          renderAll();
+        });
+        document.getElementById('btnBoardFull')?.addEventListener('click', () => {
+          state.boardFullLoopOnly = !state.boardFullLoopOnly;
+          renderAll();
+        });
+        return;
+      }
+
+      if (state.view === 'runs') {
+        bulkEl.style.display = 'none';
+        const runs = state.data.runs || [];
+        if (!runs.length) {
+          listEl.innerHTML = `<div class="empty">还没有自动化抓取日志。点击右上角「立即抓取新候选」或等待工作日 12:30 自动任务运行。</div>`;
+          return;
+        }
+        listEl.innerHTML = runs.map(r => `
+          <div class="run-row">
+            <div><strong>${esc(r.timestamp)}</strong> · 新增待审 <strong>+${r.added_to_inbox}</strong> · 扫描 ${r.fetched_total} · 跳过已见 ${r.skipped_seen} · 过滤非Context杂音 ${r.filtered_excluded}</div>
+            ${r.added_titles?.length ? `<div>新增: ${esc(r.added_titles.join(' / '))}</div>` : ''}
+            ${r.errors?.length ? `<div style="color:var(--red);">Errors: ${esc(r.errors.join('; '))}</div>` : ''}
+          </div>
+        `).join('');
+        return;
+      }
+
+      const items = filterItems(baseItems);
+      state.visibleItems = items;
+      if (state.focusedIdx >= items.length) state.focusedIdx = Math.max(0, items.length - 1);
+
+      const showBulk = (state.view === 'pending' || state.view === 'approved') && items.length > 0;
+      bulkEl.style.display = showBulk ? 'flex' : 'none';
+      document.getElementById('bulkCount').textContent = state.selectedIds.size;
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="empty">当前筛选条件下没有条目。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map((it, idx) => {
+        const u = safeUrl(it.url);
+        const su = safeUrl(it.secondary_url);
+        const isChecked = state.selectedIds.has(it.id);
+        const starStr = typeof it.stars === 'number' ? `${it.stars.toLocaleString()}★` : (it.metric_label || '');
+        const flags = (it.red_flags || []).map(f => `<span class="badge badge-flag">⚠ ${esc(f)}</span>`).join('');
+        const localBadge = it.local_first && it.local_first !== 'n/a'
+          ? `<span class="badge ${it.local_first === 'yes' ? 'badge-local' : ''}">Local: ${esc(it.local_first)}</span>`
+          : '';
+
+        let actionBtns = '';
+        if (state.view === 'pending') {
+          actionBtns = `
+            <button class="btn-sm btn-approve" data-act="approve" data-id="${esc(it.id)}">✓ 通过 (A)</button>
+            <button class="btn-sm btn-reject" data-act="reject" data-id="${esc(it.id)}">✕ 拒绝拉黑 (R)</button>
+            <button class="btn-sm" data-act="edit" data-id="${esc(it.id)}">编辑 (E)</button>
+          `;
+        } else if (state.view === 'approved') {
+          actionBtns = `
+            <span class="badge badge-approved">已通过 · 待批量入库</span>
+            <button class="btn-sm" data-act="pending" data-id="${esc(it.id)}">退回待审</button>
+            <button class="btn-sm btn-reject" data-act="reject" data-id="${esc(it.id)}">拒绝拉黑</button>
+            <button class="btn-sm" data-act="edit" data-id="${esc(it.id)}">编辑</button>
+          `;
+        } else if (state.view === 'published') {
+          actionBtns = `
+            <button class="btn-sm" data-act="edit-catalog" data-id="${esc(it.id)}">编辑 / 调四板块</button>
+            <button class="btn-sm" data-act="unpublish" data-id="${esc(it.id)}">撤回待审池</button>
+          `;
+        } else if (state.view === 'rejected') {
+          actionBtns = `
+            <button class="btn-sm" data-act="restore" data-id="${esc(it.id)}">恢复到待审池</button>
+          `;
+        }
+
+        return `
+          <article class="card ${idx === state.focusedIdx ? 'focused' : ''} ${it.review_status === 'approved' ? 'is-approved' : ''}" data-idx="${idx}" data-id="${esc(it.id)}">
+            <div class="card-top">
+              <div class="card-title-row">
+                ${showBulk ? `<input type="checkbox" class="row-chk" data-id="${esc(it.id)}" ${isChecked ? 'checked' : ''} />` : ''}
+                ${u ? `<a class="card-title" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(it.title)}</a>` : `<span class="card-title">${esc(it.title)}</span>`}
+                ${it.repo ? `<span class="card-repo">${esc(it.repo)}</span>` : ''}
+                ${su ? `<a class="card-sec-link" href="${esc(su)}" target="_blank" rel="noopener noreferrer">${esc(it.secondary_label || 'Link')} ↗</a>` : ''}
+              </div>
+              <div class="badges">
+                ${starStr ? `<span class="badge badge-stars">${esc(starStr)}</span>` : ''}
+                ${renderStagePills(it.stages)}
+                <span class="badge">${esc(catTitle(it.category))}</span>
+                ${localBadge}
+                <span class="badge">${esc(it.status || 'active')}</span>
+              </div>
+            </div>
+            ${flags ? `<div class="badges">${flags}</div>` : ''}
+            ${it.summary ? `<p class="card-summary">${esc(it.summary)}</p>` : ''}
+            ${it.why_it_matters ? `<div class="card-note"><strong>客观备注：</strong>${esc(it.why_it_matters)}</div>` : ''}
+            ${it.rejection_reason ? `<div class="card-note" style="border-left-color:var(--red);color:var(--red);"><strong>拒绝原因：</strong>${esc(it.rejection_reason)}</div>` : ''}
+            <div class="card-footer">
+              <div class="card-meta">
+                <span>Type: ${esc(it.kind)}</span>
+                ${it.channels ? `<span>Channels: ${esc(it.channels)}</span>` : ''}
+                ${it.storage ? `<span>Storage: ${esc(it.storage)}</span>` : ''}
+                ${it.license ? `<span>License: ${esc(it.license)}</span>` : ''}
+                <span>Date: ${esc(it.discovered_at || '')}</span>
+              </div>
+              <div class="card-actions">${actionBtns}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function refreshState() {
+      state.data = await api('/api/state');
+      renderAll();
+    }
+
+    async function doDecision(id, action, reason = '') {
+      const res = await api('/api/inbox/decision', {
+        method: 'POST',
+        body: JSON.stringify({ id, action, reason }),
+      });
+      state.data = res.state;
+      state.selectedIds.delete(id);
+      renderAll();
+      if (action === 'approve') toast('已标记通过（点击顶部「批量入库生成 README」统一写入）');
+      if (action === 'reject') toast('已拒绝并加入黑名单（后续自动化不会再重复抓取）');
+      if (action === 'pending') toast('已退回待审核队列');
+    }
+
+    function openEdit(id, scope = 'inbox') {
+      const src = scope === 'catalog' ? state.data.catalog : state.data.inbox;
+      const it = src.find(x => x.id === id);
+      if (!it) return;
+      document.getElementById('editId').value = it.id;
+      document.getElementById('editScope').value = scope;
+      document.getElementById('editTitle').value = it.title || '';
+      document.getElementById('editCategory').value = it.category || 'memory';
+      const stSet = new Set(it.stages || []);
+      document.querySelectorAll('#editStagesBox input[type="checkbox"]').forEach(cb => {
+        cb.checked = stSet.has(cb.value);
+      });
+      document.getElementById('editUrl').value = it.url || '';
+      document.getElementById('editSecUrl').value = it.secondary_url || '';
+      document.getElementById('editSecLabel').value = it.secondary_label || '';
+      document.getElementById('editLocal').value = it.local_first || 'hybrid';
+      document.getElementById('editStatus').value = it.status || 'active';
+      document.getElementById('editChannels').value = it.channels || '';
+      document.getElementById('editStorage').value = it.storage || '';
+      document.getElementById('editSummary').value = it.summary || '';
+      document.getElementById('editWhy').value = it.why_it_matters || '';
+      document.getElementById('editNote').value = it.reviewer_note || '';
+      openModal('editModal');
+    }
+
+    // Event delegation
+    document.getElementById('viewNav').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-view]');
+      if (!btn) return;
+      state.view = btn.dataset.view;
+      state.focusedIdx = 0;
+      state.selectedIds.clear();
+      renderAll();
+    });
+
+    document.getElementById('catNav').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      state.focusedIdx = 0;
+      renderAll();
+    });
+
+    document.getElementById('sourceChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-source]');
+      if (!btn) return;
+      state.source = btn.dataset.source;
+      document.querySelectorAll('#sourceChips .chip').forEach(c => c.classList.toggle('active', c === btn));
+      state.focusedIdx = 0;
+      renderAll();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.query = e.target.value;
+      state.focusedIdx = 0;
+      renderAll();
+    });
+
+    document.getElementById('cardList').addEventListener('click', async (e) => {
+      const chk = e.target.closest('.row-chk');
+      if (chk) {
+        if (chk.checked) state.selectedIds.add(chk.dataset.id);
+        else state.selectedIds.delete(chk.dataset.id);
+        document.getElementById('bulkCount').textContent = state.selectedIds.size;
+        return;
+      }
+      const card = e.target.closest('.card');
+      if (card) state.focusedIdx = Number(card.dataset.idx);
+
+      const btn = e.target.closest('[data-act]');
+      if (!btn) { renderAll(); return; }
+      const { act, id } = btn.dataset;
+      try {
+        if (act === 'approve' || act === 'pending') await doDecision(id, act);
+        else if (act === 'reject') await doDecision(id, 'reject');
+        else if (act === 'edit') openEdit(id, 'inbox');
+        else if (act === 'edit-catalog') openEdit(id, 'catalog');
+        else if (act === 'restore') {
+          const res = await api('/api/rejected/restore', { method: 'POST', body: JSON.stringify({ id }) });
+          state.data = res.state;
+          renderAll();
+          toast('已从黑名单恢复至待审队列');
+        } else if (act === 'unpublish') {
+          const res = await api('/api/catalog/remove', { method: 'POST', body: JSON.stringify({ id, return_to_inbox: true }) });
+          state.data = res.state;
+          renderAll();
+          toast('已从已发布目录撤回并重新生成 README.md');
+        }
+      } catch (err) {
+        toast('操作失败: ' + err.message, 4500);
+      }
+    });
+
+    // Bulk buttons
+    document.getElementById('btnSelectVisible').addEventListener('click', () => {
+      state.visibleItems.forEach(it => state.selectedIds.add(it.id));
+      renderAll();
+    });
+    document.getElementById('btnClearSelection').addEventListener('click', () => {
+      state.selectedIds.clear();
+      renderAll();
+    });
+    document.getElementById('btnBulkApprove').addEventListener('click', async () => {
+      const ids = Array.from(state.selectedIds);
+      if (!ids.length) return toast('请先勾选条目');
+      const res = await api('/api/inbox/bulk', { method: 'POST', body: JSON.stringify({ ids, action: 'approve' }) });
+      state.data = res.state;
+      state.selectedIds.clear();
+      renderAll();
+      toast(`已批量通过 ${res.changed} 条，点击右上角「批量入库生成 README」即可写入`);
+    });
+    document.getElementById('btnBulkReject').addEventListener('click', async () => {
+      const ids = Array.from(state.selectedIds);
+      if (!ids.length) return toast('请先勾选条目');
+      const res = await api('/api/inbox/bulk', { method: 'POST', body: JSON.stringify({ ids, action: 'reject', reason: 'Bulk rejected in workbench' }) });
+      state.data = res.state;
+      state.selectedIds.clear();
+      renderAll();
+      toast(`已批量拒绝并拉黑 ${res.changed} 条`);
+    });
+
+    // Save Edit
+    document.getElementById('btnSaveEdit').addEventListener('click', async () => {
+      try {
+        const scope = document.getElementById('editScope').value || 'inbox';
+        const stages = Array.from(document.querySelectorAll('#editStagesBox input[type="checkbox"]:checked')).map(cb => cb.value);
+        const endpoint = scope === 'catalog' ? '/api/catalog/update' : '/api/inbox/update';
+        const res = await api(endpoint, {
+          method: 'POST',
+          body: JSON.stringify({
+            id: document.getElementById('editId').value,
+            title: document.getElementById('editTitle').value,
+            category: document.getElementById('editCategory').value,
+            stages,
+            url: document.getElementById('editUrl').value,
+            secondary_url: document.getElementById('editSecUrl').value,
+            secondary_label: document.getElementById('editSecLabel').value,
+            local_first: document.getElementById('editLocal').value,
+            status: document.getElementById('editStatus').value,
+            channels: document.getElementById('editChannels').value,
+            storage: document.getElementById('editStorage').value,
+            summary: document.getElementById('editSummary').value,
+            why_it_matters: document.getElementById('editWhy').value,
+            reviewer_note: document.getElementById('editNote').value,
+          }),
+        });
+        state.data = res.state;
+        closeModal('editModal');
+        renderAll();
+        toast(scope === 'catalog' ? '已保存并重新渲染 README 与 SVG 看板' : '已保存修改');
+      } catch (err) {
+        toast('保存失败: ' + err.message, 4500);
+      }
+    });
+
+    // SVG Board Preview
+    document.getElementById('btnSvgBoard').addEventListener('click', () => {
+      document.getElementById('svgPreviewImg').src = `/assets/ambient-loop-board.svg?t=${Date.now()}`;
+      openModal('svgModal');
+    });
+
+    // Quick Add
+    document.getElementById('btnQuickAdd').addEventListener('click', () => {
+      document.getElementById('quickAddUrl').value = '';
+      openModal('quickAddModal');
+      setTimeout(() => document.getElementById('quickAddUrl').focus(), 50);
+    });
+    document.getElementById('btnConfirmQuickAdd').addEventListener('click', async () => {
+      const url = document.getElementById('quickAddUrl').value.trim();
+      const category = document.getElementById('quickAddCat').value;
+      if (!url) return toast('请输入链接');
+      const btn = document.getElementById('btnConfirmQuickAdd');
+      btn.disabled = true;
+      btn.textContent = '抓取中...';
+      try {
+        const res = await api('/api/quick-add', { method: 'POST', body: JSON.stringify({ url, category }) });
+        state.data = res.state;
+        state.view = 'pending';
+        closeModal('quickAddModal');
+        renderAll();
+        toast(`已抓取并加入待审池: ${res.added.title}`);
+      } catch (err) {
+        toast('添加失败: ' + err.message, 4500);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '抓取并加入待审池';
+      }
+    });
+
+    // Run live discovery
+    document.getElementById('btnCollect').addEventListener('click', async () => {
+      const btn = document.getElementById('btnCollect');
+      btn.disabled = true;
+      btn.textContent = '抓取中 (GitHub/HN/arXiv)...';
+      try {
+        const res = await api('/api/collect', { method: 'POST', body: JSON.stringify({ days: 14 }) });
+        state.data = res.state;
+        renderAll();
+        toast(`抓取完成：新增 ${res.summary.added_to_inbox} 条待审，自动过滤 ${res.summary.filtered_excluded} 条非 Context 杂音`, 5000);
+      } catch (err) {
+        toast('抓取失败: ' + err.message, 4500);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '立即抓取新候选';
+      }
+    });
+
+    // Preview README
+    document.getElementById('btnPreview').addEventListener('click', async () => {
+      try {
+        const res = await api('/api/preview-readme');
+        document.getElementById('previewTitle').textContent = `README.md 预览（含 ${res.approved_count} 条新通过 → 总计 ${res.projected_total} 条）`;
+        document.getElementById('previewPre').textContent = res.readme_markdown;
+        openModal('previewModal');
+      } catch (err) {
+        toast('预览失败: ' + err.message, 4500);
+      }
+    });
+
+    // Batch Publish
+    document.getElementById('btnPublish').addEventListener('click', async () => {
+      const n = state.data?.stats?.approved || 0;
+      if (!n) return;
+      try {
+        const res = await api('/api/publish', { method: 'POST', body: '{}' });
+        state.data = res.state;
+        state.selectedIds.clear();
+        state.view = 'published';
+        renderAll();
+        toast(`已批量入库 ${res.published_count} 条并更新 README.md（当前目录共 ${res.total_catalog} 条）`, 4500);
+      } catch (err) {
+        toast('入库失败: ' + err.message, 4500);
+      }
+    });
+
+    // Commit & Push modal
+    document.getElementById('btnPush').addEventListener('click', () => {
+      const g = state.data.git;
+      const pubCount = state.data.stats.published;
+      document.getElementById('pushCommitMsg').value = `chore(catalog): publish ${pubCount} reviewed personal-context entries`;
+      document.getElementById('createRemoteRow').style.display = g.remote_configured ? 'none' : 'flex';
+      document.getElementById('pushInfo').innerHTML = `
+        当前已发布目录 <strong>${pubCount}</strong> 条 · 待提交文件：<code>${esc((g.changed_files || []).join(', ') || '无新变更')}</code>
+      `;
+      openModal('pushModal');
+    });
+
+    document.getElementById('btnConfirmPush').addEventListener('click', async () => {
+      const btn = document.getElementById('btnConfirmPush');
+      btn.disabled = true;
+      btn.textContent = '提交推送中...';
+      try {
+        const res = await api('/api/git/push', {
+          method: 'POST',
+          body: JSON.stringify({
+            commit_message: document.getElementById('pushCommitMsg').value,
+            create_remote_if_missing: document.getElementById('chkCreateRemote').checked,
+          }),
+        });
+        state.data = res.state;
+        closeModal('pushModal');
+        renderAll();
+        toast(res.pushed ? `已成功推送到 ${res.repo_url}` : res.message, 5500);
+      } catch (err) {
+        toast('推送失败: ' + err.message, 5500);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '确认提交并推送';
+      }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', async (e) => {
+      const tag = (document.activeElement?.tagName || '').toLowerCase();
+      const anyModal = document.querySelector('.modal-backdrop.open');
+      if (e.key === 'Escape' && anyModal) {
+        anyModal.classList.remove('open');
+        return;
+      }
+      if (anyModal || ['input', 'textarea', 'select'].includes(tag)) return;
+
+      if (e.key === '/') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+        return;
+      }
+      if (!state.visibleItems.length) return;
+      const cur = state.visibleItems[state.focusedIdx];
+
+      if (e.key === 'j' || e.key === 'J') {
+        state.focusedIdx = Math.min(state.visibleItems.length - 1, state.focusedIdx + 1);
+        renderAll();
+        document.querySelector('.card.focused')?.scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'k' || e.key === 'K') {
+        state.focusedIdx = Math.max(0, state.focusedIdx - 1);
+        renderAll();
+        document.querySelector('.card.focused')?.scrollIntoView({ block: 'nearest' });
+      } else if ((e.key === 'a' || e.key === 'A') && state.view === 'pending' && cur) {
+        await doDecision(cur.id, 'approve');
+      } else if ((e.key === 'r' || e.key === 'R') && (state.view === 'pending' || state.view === 'approved') && cur) {
+        await doDecision(cur.id, 'reject');
+      } else if ((e.key === 'e' || e.key === 'E') && (state.view === 'pending' || state.view === 'approved') && cur) {
+        openEdit(cur.id);
+      } else if ((e.key === 'o' || e.key === 'O') && cur && safeUrl(cur.url)) {
+        window.open(safeUrl(cur.url), '_blank', 'noopener,noreferrer');
+      }
+    });
+
+    refreshState().catch(err => toast('加载失败: ' + err.message, 5000));
+  </script>
+</body>
+</html>

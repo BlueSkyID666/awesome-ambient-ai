@@ -1,0 +1,49 @@
+name: Submit an Ambient AI Entry
+description: Propose an Ambient AI system, hardware project, paper, or post-mortem for human review
+labels: ["catalog-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We strictly curate **Ambient AI** systems across the 4-stage loop (`01 Sense → 02 Remember → 03 Anticipate → 04 Act`), plus wearable hardware, privacy safeguards, and honest failure modes. Generic chat wrappers, static workflow builders, and RAG tutorials are out of scope.
+  - type: input
+    id: name
+    attributes:
+      label: Project / Product / Paper Name
+      placeholder: e.g. OpenSkydive
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Primary URL (GitHub repo, arXiv paper, official announcement, or primary source)
+      placeholder: https://github.com/...
+    validations:
+      required: true
+  - type: checkboxes
+    id: stages
+    attributes:
+      label: Which stages of the 4-Stage Ambient AI Loop does it cover?
+      options:
+        - label: "01 · Sense Environment (continuous screen, audio, video, or wearable sensing)"
+        - label: "02 · Retain Context (personal memory, continuous learning, or local vault)"
+        - label: "03 · Anticipate & Trigger (event-driven wake-up, proactive timing, or agent inbox)"
+        - label: "04 · Act & Co-Exist (real-time foreground GUI/overlay or autonomous background execution)"
+  - type: dropdown
+    id: local_first
+    attributes:
+      label: Local-First Posture
+      options:
+        - "Yes (fully local / self-hosted)"
+        - "Hybrid"
+        - "Cloud"
+        - "N/A (paper / spec / case study)"
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why does this belong in the catalog?
+      description: Objective 1–2 sentence summary and what makes its ambient architecture, safeguard, or lesson distinctive.
+    validations:
+      required: true
