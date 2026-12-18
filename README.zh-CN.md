@@ -13,7 +13,7 @@
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0" /></a>
-  <img src="https://img.shields.io/badge/Reviewed_Entries-65-10b981.svg" alt="Reviewed Entries" />
+  <img src="https://img.shields.io/badge/Reviewed_Entries-66-10b981.svg" alt="Reviewed Entries" />
   <img src="https://img.shields.io/badge/Updated-2026--12--15-1f2937.svg" alt="Last Updated" />
 </p>
 
@@ -34,9 +34,9 @@
 | 支柱 | 英文 | 已覆盖条目 | 核心职责 |
 | :--- | :--- | ---: | :--- |
 | **01 · 感知环境** | Sense Environment | 56 | Continuously observe screen video, ambient audio, wearables, meetings, and OS/event streams. |
-| **02 · 沉淀记忆** | Retain Context | 32 | Persist personal context, continuous learning, and privacy-bounded vaults across sessions and models. |
-| **03 · 主动触发** | Anticipate & Trigger | 31 | Judge when to intervene vs. stay calm via event triggers, proactive timing models, and approval inboxes. |
-| **04 · 前后台执行** | Act & Co-Exist | 33 | Execute via full-duplex foreground GUI/overlays or quiet 24/7 background runs with instant human takeover. |
+| **02 · 沉淀记忆** | Retain Context | 33 | Persist personal context, continuous learning, and privacy-bounded vaults across sessions and models. |
+| **03 · 主动触发** | Anticipate & Trigger | 32 | Judge when to intervene vs. stay calm via event triggers, proactive timing models, and approval inboxes. |
+| **04 · 前后台执行** | Act & Co-Exist | 34 | Execute via full-duplex foreground GUI/overlays or quiet 24/7 background runs with instant human takeover. |
 
 > 表格中的 **Loop** 列标注该项目覆盖的闭环支柱：`01` 感知环境 · `02` 沉淀记忆 · `03` 主动触发 · `04` 前后台执行。
 
@@ -54,7 +54,7 @@
 ## 分类目录
 
 - [Real-Time Desktop & Full-Duplex Interfaces（全双工实时桌面操控与前沿交互）](#real-time-desktop-full-duplex-interfaces) (8)
-- [Background & Event-Driven Ambient Agents（后台事件驱动与异步环境 Agent）](#background-event-driven-ambient-agents) (5)
+- [Background & Event-Driven Ambient Agents（后台事件驱动与异步环境 Agent）](#background-event-driven-ambient-agents) (6)
 - [Continuous Sensing, Streaming Video & Full-Duplex Audio（持续环境感知、流式视频与全双工语音底座）](#continuous-sensing-streaming-video-full-duplex-audio) (13)
 - [Wearable AI, Smart Glasses & Ambient Hardware（穿戴 AI、智能眼镜与物理空间环境硬件）](#wearable-ai-smart-glasses-ambient-hardware) (4)
 - [Proactive Intelligence & Personal Context Memory（主动介入决策与个人长期记忆底座）](#proactive-intelligence-personal-context-memory) (11)
@@ -67,12 +67,12 @@
 
 ## 最新入库精选
 
+- **[Orkas](https://github.com/Orkas-AI/Orkas)** · [Guide](https://orkas.ai/docs/#automation) (6,632★ · `02` `03` `04`) — macOS and Windows desktop workspace with user-configured schedules that run agent tasks on an assigned device, reusing…
 - **[Home Assistant](https://github.com/home-assistant/core)** · [Site](https://www.home-assistant.io) (92,876★ · `01` `03` `04`) — Open-source local-first home automation OS integrating thousands of physical sensors, local Assist voice pipelines, and…
 - **[Hindsight](https://github.com/hindsightai/hindsight)** · [Site](https://hindsight.ai/oss) (73,495★ · `02` `03`) — Self-learning open-source agent memory engine designed so agents continuously retain user preferences and improve acros…
 - **[Cua](https://github.com/trycua/cua)** · [Site](https://cua.ai) (35,852★ · `01` `04`) — Open-source infrastructure for Computer-Use Agents: lightweight macOS/Linux VM sandboxes, cross-OS drivers, and evaluat…
 - **[Meetily](https://github.com/Zackriya-Solutions/meetily)** · [Site](https://meetily.ai) (33,508★ · `01` `02`) — Privacy-first open-source AI meeting assistant for macOS, Windows, and Linux capturing system/mic audio locally without…
 - **[ego (lite)](https://github.com/citrolabs/ego-lite)** · [Site](https://lite.ego.app) (28,002★ · `01` `04`) — Agent-native Chromium browser built for seamless two-way human + AI co-presence, letting external agents (Codex, Claude…
-- **[Screenpipe](https://github.com/screenpipe/screenpipe)** · [Site](https://screenpipe.com) (22,780★ · `01` `02` `03`) — 24/7 local screen and audio recorder backed by local SQLite; pivoted in YC S26 toward discovering recurring workflows w…
 
 ---
 
@@ -97,6 +97,7 @@
 
 | Project | Signal | Loop | Local-First | Modality / Runtime | Status | Summary & Objective Note |
 | :--- | ---: | :---: | :---: | :--- | :---: | :--- |
+| **[Orkas](https://github.com/Orkas-AI/Orkas)** · [Guide](https://orkas.ai/docs/#automation) | 6,632★ | `02` `03` `04` | Hybrid | Local Schedule · Desktop Background Runtime · To-do Review · Local Projects · Optional Cloud Sync | Active | macOS and Windows desktop workspace with user-configured schedules that run agent tasks on an assigned device, reusing project files, rules, and memory. **Note**: Work continues with the window closed while the app is running. Quitting stops scheduled runs, and supported to-do workflows can leave completed work awaiting human confirmation. |
 | **[Agent Inbox (LangChain)](https://github.com/langchain-ai/agent-inbox)** · [Site](https://dev.agentinbox.ai) | 1,094★ | `03` `04` | Hybrid | Async Interrupt Queue · Web Inbox · LangGraph State | Archived | Reference human-in-the-loop inbox UX for reviewing, editing, approving, or ignoring actions proposed by asynchronous ambient background agents. **Note**: Established the canonical 'Ambient Agent + Agent Inbox' UX pattern: let agents run quietly on events and escalate only high-leverage decisions to humans (now archived as concept merged into LangSmith/LangGraph). |
 | **[ambient-agent-101 (LangGraph)](https://github.com/langchain-ai/ambient-agent-101)** | 35★ | `02` `03` `04` | Hybrid | Email Events · Triage + Interrupts · LangGraph Store | Active | Official hands-on blueprint for building an event-driven ambient email agent with triage, long-term preference memory, and human-in-the-loop interrupts. **Note**: Clearest minimal reference code demonstrating how background ambient agents differ structurally from synchronous chatbots. |
 | **[AWS Sample Ambient Agent](https://github.com/aws-samples/sample-ambient-agent)** · [AgentCore Sample](https://github.com/aws-samples/sample-ambient-agents-on-agentcore) | 17★ | `03` `04` | Cloud | EventBridge / Webhooks · Cloud Runtime · AWS Managed | Active | AWS serverless reference architectures for event-driven, always-on ambient agents running on cloud event buses and Bedrock AgentCore. **Note**: Shows how hyperscalers operationalize ambient agents around cloud event triggers rather than chat sessions. |

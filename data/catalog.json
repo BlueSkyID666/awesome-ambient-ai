@@ -346,6 +346,32 @@
       "published_at": "2026-12-15"
     },
     {
+      "id": "orkas-ai-orkas",
+      "title": "Orkas",
+      "repo": "Orkas-AI/Orkas",
+      "url": "https://github.com/Orkas-AI/Orkas",
+      "secondary_url": "https://orkas.ai/docs/#automation",
+      "secondary_label": "Guide",
+      "category": "event-agents",
+      "stages": [
+        "remember",
+        "anticipate",
+        "act"
+      ],
+      "kind": "github",
+      "summary": "macOS and Windows desktop workspace with user-configured schedules that run agent tasks on an assigned device, reusing project files, rules, and memory.",
+      "why_it_matters": "Work continues with the window closed while the app is running. Quitting stops scheduled runs, and supported to-do workflows can leave completed work awaiting human confirmation.",
+      "channels": "Local Schedule · Desktop Background Runtime · To-do Review",
+      "local_first": "hybrid",
+      "storage": "Local Projects · Optional Cloud Sync",
+      "license": "MIT",
+      "status": "active",
+      "stars": 6632,
+      "metric_label": "",
+      "source_type": "github",
+      "discovered_at": "2026-12-18"
+    },
+    {
       "id": "screenpipe-screenpipe",
       "title": "Screenpipe",
       "repo": "screenpipe/screenpipe",
